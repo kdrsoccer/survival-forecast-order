@@ -13,7 +13,11 @@ RESULTS = ROOT / "results"
 
 def run(args, cwd):
     print("Running", Path(args[0]).name, *[Path(a).name for a in args[1:]], flush=True)
-    return subprocess.run(args, cwd=cwd, check=True, stdout=subprocess.PIPE).stdout
+    # The checkers import one another by name, so name their folder explicitly:
+    # this also works where Python's safe-path mode drops the script's folder.
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(
+        [str(CODE)] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else [])))
+    return subprocess.run(args, cwd=cwd, check=True, stdout=subprocess.PIPE, env=env).stdout
 
 def check(work, name, data):
     expected = (RESULTS / name).read_bytes()

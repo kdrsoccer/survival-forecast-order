@@ -61,3 +61,7 @@ pdflatex -halt-on-error -jobname=rebuilt rothwell_survival_forecast_orders.tex
 ```
 
 The bibliography is embedded. The commands write `rebuilt.pdf` so the supplied preprint stays unchanged.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
