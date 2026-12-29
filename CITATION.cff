@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this research code."
+title: "Two Information Orders for Survival in a Random Environment"
+type: software
+authors:
+  - family-names: Rothwell
+    given-names: Kyle D.
+repository-code: "https://github.com/kdrsoccer/survival-forecast-order"
+keywords:
+  - applied probability
+  - random environments
+  - survival probability
+  - value of information

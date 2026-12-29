@@ -1,0 +1,20 @@
+Four-level test family, capacities and both endpoints passed.
+All threshold, budget and Fisher signs passed.
+W 1/4 1/4 [97, 84, 57]
+W 1/4 4 [97, 97, 97]
+W 4 1/4 [57, 15, 1]
+W 4 4 [97, 97, 97]
+W V4 0.3136531769224427098709331482 I s0 critical 0.0682623673 0.7500000000 1.3333333333
+V 1/4 1/4 [97, 78]
+V 1/4 4 [97, 97]
+V 4 1/4 [46, 8]
+V 4 4 [97, 97]
+V V4 0.3137343758979080698486263834 I s0 critical 0.0642835582 0.6984456121 1.4317507085
+C 1/4 1/4 [93, 57]
+C 1/4 4 [97, 97]
+C 4 1/4 [23, 1]
+C 4 4 [97, 97]
+C V4 0.3133759478491811155024030345 I s0 critical 0.0108167031 0.5240645982 1.9081617101
+V minus W, exact fraction displayed in decimal 0.00008119897546535997769323516429
+Finite and limiting signs are opposite.
+Sensitive example, crossover and square-root constant: 5.368319781640961 0.8439873856767818

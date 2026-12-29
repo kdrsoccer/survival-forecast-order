@@ -1,0 +1,1015 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\kap}{\kappa}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\val}{\mathcal{V}}
+\newcommand{\lnord}{\succeq_{\mathrm{ln}}}
+\newcommand{\bord}{\succeq_{\mathrm{B}}}
+\setlength{\emergencystretch}{2em}
+
+\title{Two Information Orders for Survival\\ in a Random Environment}
+\author{Kyle D. Rothwell\\[4pt] {\normalsize Independent researcher, Hoboken, NJ, USA}\\ {\normalsize Corresponding author. Email: \texttt{kdrothwell48@icloud.com}}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A planner allocates protection to a nearest-neighbor random walk in an iid environment. Each setback can kill the walk. The planner sees the current state and noisy signals of a logarithmic number of future states, and can save unused credit. We determine the exact coefficient of logarithmic credit required for positive survival probability. The threshold is the larger of two costs, one due to uncertainty within the forecast window and one due to the unobserved environment beyond it. At equality every admissible policy fails almost surely. For a class of noisy signals we give a second-order series test. The threshold also yields a characterization of the less-noisy order on channels. For binary states, optimal finite-target probabilities recover the Blackwell order through a family of four-level tests.
+\end{abstract}
+
+\noindent\textbf{Keywords:} random walk in random environment; killing; survival probability; future information; less-noisy order; Blackwell order; value of information.
+
+\noindent\textbf{MSC 2020 classification:} Primary 60K37; secondary 62B15, 93E20, 94A15.
+
+\section{Introduction}
+Suppose a community relies on a skill that only trained specialists can pass on. A setback can kill specialists and force the community to repeat an earlier stage of development. If even one specialist survives, the roster can be rebuilt. If all are lost together, the skill disappears. Building a larger roster at one stage leaves fewer resources for the next. When is a warning about difficulties ahead valuable enough to change whether the skill can survive indefinitely?
+
+\paragraph{Why logarithmic credit?}
+With independent loss probability $d$, a roster of $m$ specialists fails on a setback with probability $d^m=e^{-cm}$, where $c=-\log d$. Even one exposure per level suggests testing the sum of these failure probabilities. A cost $cm_i=A\log i+O(1)$ puts this sum on the scale of $\sum i^{-A}$. Repeated returns can make a single level far more costly. Theorem~\ref{sharp} identifies the extra cost and proves necessity even when a planner can save and spend selectively.
+
+\paragraph{From the threshold to comparison.}
+The main probabilistic work is the sharp converse in Section~\ref{proof}. Sections~\ref{orders} and~\ref{sec:reversal} give consequences for comparing forecasts. Section~\ref{sec:noise} resolves a finer budget question when two costs coincide. A finite target always refers to distance. The number of steps taken to reach it is unrestricted.
+
+\paragraph{Scale.}
+Positive survival can be exceptionally rare. In the binary example, even eliminating specialist loss leaves the mean probability of reaching level 1,000 below $29.904\%$ because zero is absorbing. Section~\ref{sec:scope} reports the ceiling and a policy whose median conditional probability at level 100,000 was about $10^{-44}$.
+
+\section{A walk with forecast-dependent protection}
+\subsection{Environment and timing}
+Let $(D_i,Z_i)_{i\ge1}$ be iid pairs on finite sets. A state $D_i$ has full-support law $P$ and produces one forecast $Z_i$ via a stochastic matrix $W$. Let $r_i=r(D_i)>0$ be the ratio of downward to upward odds, $X_i=\log r_i$, and assume
+\[
+ \E X<0,\qquad \E r>1.
+\]
+Then $\E r^s$ is strictly convex in $s$ and crosses 1 at a unique $\kap\in(0,1)$ after zero. This is the familiar transient, zero-speed regime for the walk without killing on the line \citep{ESZ}. All logarithms are natural. No density or nonlattice assumption is imposed. The expectations in the paper use the specified prior and channel unless a change of law is indicated.
+
+\paragraph{Dynamics.}
+Starting at level 1, the walk at $i$ advances with probability $p_i=1/(1+r_i)$. Otherwise a setback occurs. It kills the walk with probability $a_i=d^{m_i}$, $0<d<1$, and moves it to $i-1$ if it survives. Zero is absorbing failure. A positive integer $m_i$ is fixed once for all visits to $i$. Given the installed environment, successive transition draws are independent. On a setback each of $m_i$ trained specialists is independently lost with probability $d$. Losing all of them ends the walk. A surviving roster is fully replenished before another exposure.
+
+\paragraph{Information and credit.}
+Let $L_i=\lfloor\ell\log i\rfloor$, $\ell\ge0$, and $n_i=i+L_i$. With $U$ an independent random seed, the decision $m_i$ is measurable with respect to
+\[
+ \calF_i=\sigma(U,D_1,\ldots,D_i,Z_1,\ldots,Z_{n_i}).
+\]
+All choices are made in level order independently of realized walk transitions. Information about visited states can equivalently be supplied at installation. Future signals are retained without resampling. Set $c=-\log d$ and $z_i=cm_i$. Deterministic credits $h_i\ge c$ may be saved. Feasibility requires $\sum_{i\le n}z_i\le\sum_{i\le n}h_i$ for every $n$, almost surely.
+
+\paragraph{Forecast functionals.}
+For signals of positive mass define
+\[
+ f_s(z)=\log\E[r^s\mid Z=z],\quad F(s)=\E f_s(Z),\quad
+ s_0=\max\{s\in[\kap,1]\colon F(s)\le0\},\quad I=-F(\kap).
+\]
+Here $F$ is convex, $F'(0)=\E X<0$ and $F(\kap)\le0$ by Jensen. Write $q^\pi$ for the conditional probability of indefinite survival given all states, signals and the seed under a policy $\pi$.
+
+The forecasts are observations of fresh states along the line. A signal about a future level carries the same information each time it appears in a window. In particular, overlapping windows never give independent measurements of the same state.
+
+\subsection{The critical credit coefficient}
+Fix the prior, odds function and forecast channel. The credit stream is deterministic. A policy may choose random expenditures that depend on the whole available history. Its feasibility refers to all prefixes, including those preceding a run of favorable signals.
+
+\begin{theorem}[Sharp threshold]\label{sharp}
+For $h_i=A\log i+O(1)$ let
+\[
+ \boxed{\quad A_W^*(\ell)=\max\left\{\frac1{s_0},\frac{1-\ell I}{\kap}\right\}.\quad}
+\]
+If $A>A_W^*(\ell)$, some feasible policy satisfies $q^\pi>0$ almost surely. If $A\le A_W^*(\ell)$, every fixed feasible policy satisfies $q^\pi=0$ almost surely.
+\end{theorem}
+The null set in the converse can depend on the policy. The theorem concerns the existence of a positive chance of survival. It gives no lower bound on the numerical size of that chance.
+
+\paragraph{Two costs.}
+The factor multiplying the killing probability at level $i$ is a random sum of products of future odds. It measures the exposure due to potential returns. Splitting the sum after $L_i$ future levels separates a part driven by uncertainty inside the window from a fresh random tail.
+\begin{itemize}
+\item Even with the entire signal sequence, uncertainty about future states can remain. The largest useful conditional moment exponent for our estimate is $s_0$, giving the floor $1/s_0$.
+\item The environment after $n_i$ is unseen. The critical moment exponent there is $\kap$. Each forecast contributes $-F(\kap)=I$ on average to the logarithmic reduction in this moment. A window of $\ell\log i$ signals can therefore change a coefficient on the $\log i$ scale.
+\end{itemize}
+These observations motivate the two constraints. The proof must also exclude spending rules that concentrate credit on rare histories.
+
+\paragraph{Examples.}
+When the channel carries no information about the odds, $F(s)=\log\E r^s$. Thus $s_0=\kap$, $I=0$, and a longer window cannot reduce the threshold. With perfect signals, $F(s)=s\E X$ and $s_0=1$. The threshold then becomes
+\[
+             \max\{1,\ 1/\kap+\ell\E X\}.
+\]
+For any channel at $\ell=0$ the threshold is $1/\kap$. When $I>0$ the second cost decreases linearly in $\ell$ until the first cost takes over.
+
+A positive conditional probability almost surely gives a positive unconditional probability by integration. Conversely the almost-sure zero conclusion rules out a positive unconditional probability for each fixed policy. This yields the feasibility criterion used next.
+
+\section{Comparing forecast channels}\label{orders}
+For channels $W,V$ on the same state alphabet, write $W\bord V$ if $V=WK$ for a stochastic matrix $K$. This is Blackwell dominance \citep{Blackwell}. Write $W\lnord V$ for the less-noisy order of K\"orner and Marton \citep{KM}, using its equivalent divergence formulation \citep{MP},
+\[
+ \KL(PW\Vert QW)\ge\KL(PV\Vert QV)\qquad\text{for all input laws }P,Q.
+\]
+It suffices to test interior laws. The boundary follows by common full-support smoothing, with infinite divergences interpreted by limits. Blackwell dominance implies this order by data processing.
+
+Fix $h_i=c+A\log i$. Say a channel \emph{permits survival} if some feasible policy has positive unconditional probability of indefinite survival. Let $\val_N(W)$ be the maximum unconditional probability of reaching $N$ before failure, using the specified odds, prior, credits and forecast schedule.
+
+\begin{theorem}[Two operational characterizations]\label{ordersT}
+For channels with finite inputs and outputs the following statements hold.
+\begin{enumerate}
+\item Fix any $A>1$, $\ell>0$, $d\in(0,1)$ and $\eta>0$. Then $W\lnord V$ if and only if, for every full-support input law and every admissible odds function with $|\log r|<\eta$, survival under $V$ implies survival under $W$.
+\item For two input states, $W\bord V$ if and only if $\val_N(W)\ge\val_N(V)$ in every finite-target instance. It suffices to test $N=4$, $A=7/5$, $d=2/5$, $\ell=6$ and odds $a,1/a$ with $1/5\le a<2/5$. The harder state has probability $1/3$. Test both assignments of the two input labels to the harder state.
+\end{enumerate}
+\end{theorem}
+The second family is minimal in the target level. At $N=2$ the first step determines success. At $N=3$ protection at level 1 is irrelevant, and all remaining capacity can be spent at level 2. Neither target can distinguish two channels. The two parts can use the \emph{same} fixed $(A,d,\ell)=(7/5,2/5,6)$.
+
+\paragraph{Why the orders differ.}
+The survival test singles out signal distributions generated by changes of environment law. The four-level test instead places a choice between two allocations at a variable posterior cutoff. Varying the odds makes those choices rich enough to compare every binary experiment. The two statements concern universal comparisons across instances. A particular instance can of course give equality between different forecasts.
+
+\paragraph{A useful identity.}
+Put $M(s)=\E r^s$ and $P_s(x)=P(x)r(x)^s/M(s)$. Direct conditioning gives
+\[
+ F_W(s)=\log M(s)-\KL(PW\Vert P_sW),\qquad
+ I_W=\KL(PW\Vert P_\kap W).                                      \tag{1}
+\]
+Thus $W\lnord V$ implies $F_W\le F_V$, $s_{0,W}\ge s_{0,V}$ and $I_W\ge I_V$. Theorem~\ref{sharp} proves the forward implication in part 1 for every admissible environment.
+
+\subsection{A fixed budget can test the less-noisy order}
+Part 1 of Theorem~\ref{ordersT} follows from the threshold and the classical local criterion for comparing channels. The additional step in its converse is to tune the moment root while perturbing the environment. For an interior input law $P$ and a vector $h$ of zero sum let
+\[
+ J_W(P,h)=\sum_{z:(PW)_z>0}\frac{(hW)_z^2}{(PW)_z}.
+\]
+By the local characterization of \citet{MP}, $W\lnord V$ is equivalent to $J_W\ge J_V$ everywhere. Indeed, perturbing $P$ by $\epsilon h$ in a divergence yields this quadratic form to second order. Conversely, for interior $P,Q$, Taylor's formula for negative entropy gives
+\[
+ \KL(PW\Vert QW)=\int_0^1(1-u)J_W(Q+u(P-Q),P-Q)\,du.
+\]
+This argument also covers zero output columns after deleting them.
+
+\begin{proof}[Proof of Theorem~\ref{ordersT}, part 1, converse]
+If $W$ is not less noisy than $V$, choose $P,h$ and a scalar $b$ with
+\[
+ J_W(P,h)<b<J_V(P,h).
+\]
+For small $\epsilon>0$ put
+\[
+ k_\epsilon=\frac{1-\ell b\epsilon^2/2}{A},\qquad
+ Q_\epsilon=P+\epsilon h,\qquad
+ r_\epsilon(x)=\left(\frac{Q_\epsilon(x)}{P(x)}\right)^{1/k_\epsilon}.
+\]
+We have $0<k_\epsilon<1$, $\E r_\epsilon^{k_\epsilon}=1$ and
+$\E\log r_\epsilon=-\KL(P\Vert Q_\epsilon)/k_\epsilon<0$. Strict Jensen gives $\E r_\epsilon>1$. The log odds converge uniformly to zero. If distinct odds are desired, perturb $h$ in the zero-sum hyperplane to make the ratios $h(x)/P(x)$ distinct while preserving the strict gap.
+
+For $B=W,V$, (1) gives
+\[
+ I_B=\KL(PB\Vert Q_\epsilon B)=\tfrac12\epsilon^2 J_B(P,h)+O(\epsilon^3).
+\]
+Since $1-Ak_\epsilon=\ell b\epsilon^2/2$, the inequality $Ak_\epsilon>1-\ell I_B$ holds for $V$ and fails for $W$ for all sufficiently small $\epsilon$. It remains to check the other constraint for $V$. The derivative of $F_V$ is bounded in absolute value by $\max_x|\log r_\epsilon(x)|=O(\epsilon)$, and $1/A-k_\epsilon=O(\epsilon^2)$. Hence
+\[
+ F_V(1/A)=F_V(k_\epsilon)+O(\epsilon^3)
+          =-\tfrac12\epsilon^2 J_V(P,h)+O(\epsilon^3)<0.
+\]
+Because $1/A<1$, this yields $s_{0,V}>1/A$. Theorem~\ref{sharp} now separates the two channels inside the prescribed neighborhood.
+\end{proof}
+\noindent The critical exponent of the constructed environment varies at order $\epsilon^2$. Fixing it away from $1/A$ would remove the sensitivity of the feasibility decision in this limit.
+
+\subsection{Four levels suffice for Blackwell comparison}
+For installed rosters let $x_i$ denote the probability, starting at $i$, of reaching $i+1$ before failure. First-step conditioning, including the possibility of returning from below, yields
+\[
+ x_0=0,\qquad x_i=\frac{1}{1+r_i[1-(1-d^{m_i})x_{i-1}]},
+ \qquad q_N=\prod_{i=1}^{N-1}x_i.                                  \tag{2}
+\]
+The last identity follows at successive first arrivals. For each finite target, there are finitely many information histories and actions. Randomization averages deterministic values, so an optimal deterministic policy exists.
+
+\begin{proof}[Proof of Theorem~\ref{ordersT}, part 2]
+If $V=WK$, use independent draws from $K$ once per newly observed signal and keep the result for every later decision. This simulates $V$ exactly. Conversely, in the stated family cumulative capacities $B_i=i+\lfloor A\log(i!)/c\rfloor$ are $(1,3,5)$ through level 3. Write $(r_1,r_2,r_3)=(i,j,k)$ temporarily. At level 2 the choice is $m=m_2\in\{1,2\}$ with $m_3=4-m$ by monotonicity. The only relevant future signal concerns $k$. By (2) the payoff is
+\[
+ Q_m(i,j,k)=\frac{1}{1+i+j(i+d^m)(1+k)+k(1+i)d^{4-m}}.             \tag{3}
+\]
+The sign of $Q_2-Q_1$ is that of $j/(1+i)-dk/(1+k)$. Since $a<d=2/5$, only the pair $(a,a)$ has a choice that depends on $k$. In the other three cases the respective ratios $j/(1+i)$ are $1/[a(1+a)],a^2/(1+a),1/(1+a)$, all outside the open interval between $da/(1+a)$ and $d/(1+a)$.
+
+Write $\Delta_k=Q_2(a,a,k)-Q_1(a,a,k)$. Then $\Delta_a>0>\Delta_{1/a}$. With posterior hard-state probability $T$, the gain over action 1 is
+\[
+ (\Delta_a-\Delta_{1/a})(u-T)_+,\qquad
+ u=\Delta_a/(\Delta_a-\Delta_{1/a}).
+\]
+Direct substitution gives $u(1/5)=540/1897<1/3$ and $u(a)\to1$ as $a\uparrow2/5$. Thus comparison of optimal values compares $\E(u-T)_+$ for every $u\in[1/3,1)$, by continuity and the common positive probability of $(a,a)$.
+
+For a channel with easy and hard rows $B_0,B_1$, multiplying this expectation by $3/(1-u)$ gives $\sum_z(\lambda B_0(z)-B_1(z))_+$ with $\lambda=2u/(1-u)\ge1$. Swapping the rows, using $(x)_+-(-x)_+=x$ and scaling by $\lambda$, supplies the same comparisons for $0<\lambda<1$. Thus the posterior comparisons hold for every cutoff. Equal prior means and piecewise-linear convexity now give the payoff comparison for every finite action set, since a maximum of affine functions is an affine term plus nonnegative multiples of these hinges. A single interior prior suffices by rescaling state payoffs. Blackwell's theorem \citep{Blackwell} gives $W\bord V$.
+\end{proof}
+\section{A strict reversal with 70\% Bayes accuracy}\label{sec:reversal}
+Hereafter in the binary example let the easy and hard odds be $1/4$ and $4$ with probabilities $2/3$ and $1/3$. Then $\kap=1/2$. Use $A=7/5$, $\ell=6$ and $d=.99$ at every target, with $h_i=c+A\log i$. Consider the channels
+\[
+ W=\begin{pmatrix}.4&.6&0\\0&.9&.1\end{pmatrix},\qquad
+ V=\begin{pmatrix}.6&.4\\.1&.9\end{pmatrix},\qquad
+ C=\begin{pmatrix}1&0\\.9&.1\end{pmatrix}.
+\]
+Rows correspond to easy and hard. The posterior probabilities of hard under $W$ are $0,3/7,1$, with masses $8,21,1$ out of 30. Under $V$ they are $1/13,9/17$, with masses $13,17$ out of 30. The Bayes decision predicts hard only in the last column of each matrix. Merging the first two columns of $W$ yields $C$, preserving every classification.
+
+\begin{theorem}[Reversal under one budget schedule]\label{rev}
+All three channels have Bayes accuracy $7/10$. Although $W\lnord V$, one has $\val_4(W)<\val_4(V)$. Only $W$ permits indefinite survival. For all sufficiently large $N$, $\val_N(W)>\val_N(V)$.
+\end{theorem}
+
+\noindent\textbf{Channel order.}
+The accuracies follow by summing the larger joint mass in each column. For any hard-state prior $p$ and direction $h=(-1,1)$, direct simplification gives
+\[
+ J_W-J_V=\frac{6(5p-2)^2}{5p(1-p)(p+2)(6-5p)(5p+4)}\ge0 .
+\]
+All tangent directions are multiples of $h$, so the local criterion proves $W\lnord V$. The strict reversal rules out Blackwell dominance in either direction.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{comparisons.png}
+\caption{Panel A shows the critical coefficient against advance notice. Survival requires a coefficient strictly above the curve. Panel B shows $\E_W(u-T)_+-\E_V(u-T)_+$ at the binary prior, for the unit hinge payoffs used in the four-level characterization. Both signs occur. Panel B illustrates the payoff family, independently of the 97-action computation in Section~\ref{sec:finite}.}
+\label{fig:comparisons}
+\end{figure}
+
+\paragraph{The distinction in the raw signals.}
+Under $W$, a prediction of easy may amount to certainty or leave a $3/7$ chance of difficulty. The planner can act on this difference. Under $C$, every easy prediction has the same posterior probability $9/29$ of difficulty. Even the entire confusion matrix misses this change.
+
+\subsection{Exact finite values and the limit of the optima}\label{sec:finite}
+\paragraph{Finite calculation.}
+The capacities are now $(1,98,252)$, verified by comparing $(100/99)^{5n}$ to $(i!)^7$ for $n=B_i-i$ and $n+1$. There are 97 possible second rosters. In (3) replace $4-m$ by $251-m$ and denote the resulting function by $Q'_m$. For $B=W,V,C$ let $p_k$ here denote the prior mass of odds $k$. Conditional optimization gives
+\[
+ \val_4(B)=\sum_{i,j}p_i p_j\sum_z
+       \max_{1\le m\le97}\sum_k p_k B(z\mid k)\,Q'_m(i,j,k).
+\]
+The future signal is observed before the decision and the hidden odds are averaged inside the maximum. All quantities in this expression are rational. The maximizing rosters in signal-column order are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+First two states & $W$ & $V$ & $C$\\
+\midrule
+Easy, easy & $(97,84,57)$ & $(97,78)$ & $(93,57)$\\
+Easy, hard & $(97,97,97)$ & $(97,97)$ & $(97,97)$\\
+Hard, easy & $(57,15,1)$ & $(46,8)$ & $(23,1)$\\
+Hard, hard & $(97,97,97)$ & $(97,97)$ & $(97,97)$\\
+\midrule
+Optimal probability & .313653177 & .313734376 & .313375948\\
+$A_B^*(6)$ & $4/3$ & 1.431751 & 1.908162\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exhaustion of the indicated integer range gives
+$0.0000811<\val_4(V)-\val_4(W)<0.0000813$. The advantage is only about $0.0081$ percentage points. The script \texttt{verify.py} computes (2) and (3) independently for every action and checks the strict inequalities with fractions.
+
+\paragraph{Long-run signs.}
+Under $W$, the three conditional moments at $s=3/4$ are $2^{-3/2},2^{1/2},2^{3/2}$. Hence $F_W(3/4)=0$ and strict convexity gives $s_{0,W}=3/4$. Moreover $\exp(30F_W(1/2))=(8/7)^{21}/128<3^{-5/3}$, so $I_W>1/18$ and $A_W^*(6)=4/3$. For $V,C$, respectively, putting $x=4^{5/7}$ gives $\exp(30F(5/7))$ equal to
+\[
+ \left(\frac{12/x+x}{13}\right)^{13}
+ \left(\frac{8/x+9x}{17}\right)^{17},
+ \qquad \left(\frac{20/x+9x}{29}\right)^{29}x.
+\]
+Both exceed 1 using $2.6918<x<2.6919$, checked by seventh powers. Thus $1/s_0>7/5$ for both.
+
+\paragraph{Why the reversal persists.}
+The values $\val_N$ decrease in $N$. Along a subsequence of optimal deterministic plans, the choices on every fixed finite set of stages eventually agree, by successive extraction and a diagonal subsequence. The resulting plan is feasible. Its probability of reaching each fixed target is at least $\lim_N\val_N$. Continuity from above then identifies the limit with the optimal probability of indefinite survival, since a surviving path leaves each bounded interval almost surely. Theorem~\ref{sharp} now proves Theorem~\ref{rev}. This gives no estimate of the first crossing level.
+
+\subsection{The optimal ranking can change twice in three levels}
+The first reversal might suggest a single change from a short-run winner to a long-run winner. In fact the order can change at both of the earliest possible comparisons. Retain $W,V$, the prior, odds, $A=7/5$ and $\ell=6$ from Theorem~\ref{rev}. In this subsection alone take $d=9/20$ and hence $c=-\log(9/20)$. All parameters are fixed as the target changes.
+
+\begin{prop}\label{twice}
+The unique better channel at levels $4,5,6$ is respectively $W,V,W$. These inequalities persist on an open interval of loss rates about $9/20$.
+\end{prop}
+\begin{proof}
+The capacities through level 5 are $(1,3,6,9,13)$, obtained by the integer comparisons of Section~\ref{sec:finite} with $20/9$ in place of $100/99$. At level 2 the planner sees signals through level $2+\lfloor6\log 2\rfloor=6$. Thus every relevant future signal is already available. At each subsequent level the actual current state is revealed before spending.
+
+Here is a finite integer certificate. For a complete state and roster sequence let
+$g=\lfloor10^{10}q_N\rfloor$ using (2). For channel $B$ write $w_z(k)=30p_kB(z\mid k)$, with $k$ indexing the two possible odds. Starting with the two known states and $m_1=1$, compute a score $H$ recursively. Its arguments are the known states $v$ through $i$, the roster list $m$ through $i-1$ and the remaining signal word. Write $b=B_i-\sum m_j$ for available positions, where $B_i$ denotes cumulative capacity. At the last level use $H(v,m,\varnothing)=g(v,mb)$. With juxtaposition denoting concatenation, the other steps are
+\[
+ H(v,m,zu)=\max_{1\le a\le b}\ \sum_k w_z(k)H(vk,ma,u),\qquad
+ D_B=\sum_{j,k}\sum_{u:\,|u|=N-3}9p_jp_k H(jk,(1),u).
+\]
+The maximum is taken before the next hidden state is known. The remaining word is fixed throughout each choice. Extra unrelated signals have no effect. Spending all remaining positions at the last level is optimal by (2). The resulting integers are
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $D_W$ & $D_V$ & $J_N=9\cdot30^{N-3}$ & $\val_N(W)-\val_N(V)$\\
+\midrule
+4 & 959575971704 & 959519182600 & 270 & $+.000021033$\\
+5 & 23882285715924 & 23897218749600 & 8100 & $-.000184358$\\
+6 & 621345729831936 & 621230992597300 & 243000 & $+.000047217$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is rounded. Every policy incurs a rounding loss below $10^{-10}$ in probability, so $D_B/(10^{10}J_N)\le\val_N(B)<(D_B+J_N)/(10^{10}J_N)$. The intervals separate in each row. The capacity inequalities at levels 2 through 5 are strict at both ends. Consequently the finite action sets are locally constant and the optimal values continuous in $d$, proving persistence.
+\end{proof}
+
+\noindent The programs \texttt{certificate.py} and \texttt{switches.py} independently evaluate the integer and rational recursions. Since targets below four are uninformative, no pair can exhibit two strict changes earlier. The long-run feasibility comparison is unchanged because $d$ does not enter $A_B^*(\ell)$.
+\section{Proof of the sharp threshold}\label{proof}
+\subsection{A series for repeated exposure}
+Here $q=q^\pi$. We first fix the environment, forecasts and seed. The only remaining randomness comes from the movement and killing draws. The recurrence is related to classical absorption criteria \citep{vDZ,PV}.
+For a fixed installed environment put
+\[
+ R_i=1+\sum_{n=i}^\infty\prod_{j=i}^n r_j .
+\]
+Each $R_i$ is finite almost surely by $\E X<0$ and the strong law. The $R_i$ overlap, often strongly, and $\E R_i=\infty$ in the regime of this paper. Replacing each by an average would discard the central issue.
+
+\begin{lemma}[Exposure criterion]
+Let $q$ be the probability of never failing from level 1 given all odds and installed rosters. Then, almost surely,
+\[
+ q>0\quad\Longleftrightarrow\quad \sum_{i\ge1} a_i R_{i+1}<\infty.       \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Set $u_0=0,u_1=1$. For a target $N+1$, first-step conditioning gives hitting probability $u_i/u_{N+1}$ from $i\le N+1$ where
+\[
+ u_{i+1}-u_i=r_i(u_i-u_{i-1})+r_i a_i u_{i-1}.
+\]
+These increments are positive by induction from $u_1-u_0=1$. A surviving path reaches every target almost surely because a bounded interval has a uniformly positive probability of exit or killing in a fixed number of steps. Hence $q^{-1}=\lim_N u_{N+1}$. Let $R_{i,N}$ be the analogous series stopping at $N$, with $R_{N+1,N}=1$. Unrolling and summing the increments gives
+\[
+ u_{N+1}=R_{1,N}+\sum_{i=1}^N r_i a_i u_{i-1} R_{i+1,N}.
+\]
+For $i\ge2$, $u_{i-1}\ge1$. Monotone convergence and the positive lower bound on $r_i$ prove necessity, since the initial term is finite. Conversely write $b_i=r_i a_iR_{i+1}$. Induction gives $u_{N+1}\le R_1\prod_{i\le N}(1+b_i)$. This is bounded if (4) holds since $r_i$ is bounded above.
+\end{proof}
+
+\paragraph{Splitting at the edge of the warning window.}
+Write $n_i=i+L_i$, $W_i=\sum_{j=i+1}^{n_i}X_j$, and
+\[
+ T_i=\sum_{k=0}^{L_i-1}\exp\left(\sum_{j=i+1}^{i+k}X_j\right),
+ \qquad R_{i+1}=T_i+e^{W_i} R_{n_i+1}.                                \tag{5}
+\]
+An empty sum is zero. The independent factor $R_{n_i+1}$ starts beyond the information available at installation. The variable $W_i$ may be correlated with the decision through the visible signals. For any $s\in(0,\kap)$, $\E R_1^s\le\sum_{j\ge0}(\E r^s)^j<\infty$ by subadditivity. The proof of the upper bound uses that fact. The lower bound has to control policies that selectively spend less whenever the forecasts look favorable.
+
+\subsection{Constructing an admissible policy}
+Assume $A>A_W^*(\ell)$. Choose $s<\kap$ sufficiently close to $\kap$ and $\epsilon>0$ sufficiently small that both $(1+\epsilon)/s_0$ and $(1+\epsilon+\ell F(s))/s$ are below $A$. Put $t=(1+\epsilon)\log i$ and
+\[
+ H_i=1+\sum_{k=0}^{L_i-1}\exp\left(\sum_{j=i+1}^{i+k}f_{s_0}(Z_j)\right).
+\]
+Request the smallest positive integer roster whose cost is at least
+\[
+ \max\left\{\frac{t+\log H_i}{s_0},\quad
+       \frac{t+\sum_{j=i+1}^{n_i}f_s(Z_j)}s\right\}.                     \tag{6}
+\]
+Write $\widehat z_i$ for the requested cost. No unknown future odds are needed. The two terms insure against repeated exposure within the visible window and beyond its end, respectively.
+
+\paragraph{The requested design works.}
+Conditional on the visible signals, $\E[T_i^{s_0}\mid\calF_i]\le H_i$ by subadditivity and independence within the window given the signals. The conditional $s$th moment of $\exp(W_i)$ is the exponential of the sum of $f_s$. By (5) and independence beyond the window,
+\[
+ \E\big[(e^{-\widehat z_i}T_i)^{s_0}\big]\le i^{-1-\epsilon},\qquad
+ \E\big[(e^{-\widehat z_i+W_i}R_{n_i+1})^s\big]\le i^{-1-\epsilon}\E R_1^s .
+\]
+Both sums of powers are finite almost surely. Since $0<s,s_0\le1$, the original sums are then finite as well.
+
+\paragraph{Mean cost.}
+Let $M_k=\sum_{j=1}^k(f_{s_0}(Z_{i+j})-F(s_0))$. Since $F(s_0)\le0$,
+\[
+ \log H_i\le\log(L_i+1)+\max_{0\le k\le L_i}|M_k|.
+\]
+The expected maximum is at most $2\sqrt{\E M_{L_i}^2}=O(\sqrt{L_i})$ by the $L^2$ maximal inequality. Likewise the second sum in (6) differs from $L_iF(s)$ in mean absolute value by $O(\sqrt{L_i})$. Taking a maximum adds at most the sum of the absolute errors to the maximum of the deterministic parts. The first branch is nonnegative, so rounding to a positive roster adds at most $c$. Hence
+\[
+ \E\widehat z_i\le
+ \max\left\{\frac{1+\epsilon}{s_0},\frac{1+\epsilon+\ell F(s)}s\right\}
+ \log i+O\big(1+\sqrt{\log i}\big).
+\]
+The coefficient lies strictly below $A$. We next show why this mean saving suffices under every prefix constraint.
+
+\subsection{From mean cost to a feasible allocation}\label{overlap}
+The requests are dependent. For example, the information used at adjacent levels can share nearly the entire forecast window. The following estimate also applies later to the converse and the second-order budget.
+
+\paragraph{A bound for overlapping windows.}
+Suppose $V_i$ is centered, depends only on the iid pairs at indices $i+1,\ldots,i+H_i'$ and satisfies
+\[
+ H_i'\le C\log(i+1),\qquad |V_i|\le C\log^p(i+1)
+\]
+for fixed $C,p\ge0$. For $S_n^V=\sum_{i\le n}V_i$, we claim
+\[
+             S_n^V=O(n^{7/8})\qquad\text{almost surely}.
+\]
+For each $i\le n$ there are $O(\log(n+1))$ indices whose windows intersect its window. All other covariances vanish. Therefore
+\[
+ \operatorname{Var}(S_n^V)\le C' n\log^{2p+1}(n+1).
+\]
+At $n=j^2$, Chebyshev bounds the probability of $|S_{j^2}^V|>j^{7/4}$ by $C''j^{-3/2}\log^{2p+1}(j+1)$. This is summable, so the desired bound holds eventually along the squares by Borel--Cantelli. For $j^2\le n<(j+1)^2$,
+\[
+ |S_n^V-S_{j^2}^V|\le C(2j+1)\log^p((j+1)^2+1)=o(j^{7/4}).
+\]
+This proves the claim for all $n$. In particular, for $v_i=(i\log i)^{-1}$, $i\ge2$, the series $\sum_{i\ge2}v_i V_i$ converges almost surely. Indeed $v_n S_n^V\to0$ and $\sum_{i\ge2}i^{7/8}(v_i-v_{i+1})<\infty$.
+
+\paragraph{Clipping to the budget.}
+Write $H(n)=\sum_{i\le n}h_i$ and $\widehat C(n)=\sum_{i\le n}\widehat z_i$. Apply the bound with $p=1$ to the centered requests. By the mean estimate and $h_i=A\log i+O(1)$ there is a $\delta>0$ for which
+\[
+ H(n)-\widehat C(n)\ge\delta\sum_{i\le n}\log i-O(n)-O(n^{7/8})\longrightarrow+\infty
+\]
+almost surely. The last error can have a random constant. Spend
+\[
+ z_i=\min\left\{\widehat z_i,\ c\left\lfloor
+ \frac{H(i)-\sum_{j<i}z_j}{c}\right\rfloor\right\}.
+\]
+This choice is measurable at stage $i$ and always affords one specialist. Since actual spending never exceeds requests, $H(i)\ge\widehat C(i)$ guarantees that request $i$ is met in full. Only finitely many cuts occur. Every $R_i$ is finite almost surely, so these changes preserve (4). This proves sufficiency.
+
+\subsection{The converse and sampling of overlapping trials}\label{trials}
+Fix one feasible policy. First, if $A\le1$ then $\sum_i e^{-z_i}=\infty$. Here and below, with $v_i$ nonnegative and decreasing, the prefix constraint gives
+\[
+ \sum_{i=1}^n v_i(h_i-z_i)
+ =v_n B(n)+\sum_{i=1}^{n-1}(v_i-v_{i+1})B(i)\ge0,
+ \qquad B(i)=\sum_{k\le i}(h_k-z_k).
+\]
+Choose $K$ with $h_i\le\log i+K$ for all $i$. The tangent inequality
+$e^{-z_i}\ge e^{-K} i^{-1}(1+\log i+K-z_i)$ and the preceding identity with $v_i=1/i$ yield divergence. Since $R_{i+1}\ge1$, this excludes (4).
+
+\paragraph{A test on the event of summable exposure.}
+Use either the planner's $\calF_i$ or its enlargement by the entire signal sequence. Call the chosen field $\mathcal H_i$. In both cases these fields are nested and $z_i$ is known. For a large fixed $D$ let $H=\lceil D\log i\rceil$, $U_n=\sum_{j=1}^n X_{i+j}$, and
+\[
+ E_i=\{\max_{1\le n\le H}U_n\ge z_i\},\qquad
+ \theta_i=\PP(E_i\mid\mathcal H_i).
+\]
+On $E_i$ one term of $e^{-z_i}R_{i+1}$ is at least one. We claim that almost surely on the event in (4),
+\[
+                   \sum_{i\ge2}\frac{\theta_i}{\log i}<\infty.       \tag{7}
+\]
+
+\paragraph{Selecting one trial per block.}
+Partition the indices from 2 into consecutive blocks. A block starting at $b$ has length $l_b=\lceil2D\log b\rceil$. Select one index uniformly per block, with all selections independent of each other and of the original variables. Conditional on all original variables, the selected $\theta$'s are independent $[0,1]$ variables with means $l_b^{-1}\sum_{i\text{ in block}}\theta_i$. Since $l_b$ is comparable to $\log i$ throughout the block, the sum of these means diverges if (7) fails. In that case their selected sum diverges almost surely. Indeed for independent $Y_j\in[0,1]$,
+\[
+ \E\exp(-\textstyle\sum_{j\le m}Y_j)
+ \le\exp\left(-(1-e^{-1})\sum_{j\le m}\E Y_j\right),
+\]
+by the chord bound on $e^{-x}$. Send $m$ to infinity.
+
+Reveal the selectors at time zero. In each parity of blocks the intervening block is eventually longer than the preceding trial horizon, even for a selection at the end of its block. Thus a selected event is measurable by the next selected field of that parity. Its conditional probability at selection remains $\theta_i$ by independence of the selectors. Conditional Borel--Cantelli forces infinitely many hits on divergence for that parity. At least one parity diverges if the selected sum does. This contradicts (4). Fubini removes the auxiliary selections and proves (7).
+
+\subsection{Two changes of law and two filtrations}\label{tilts}
+Assume now that $A>1$. To force divergence in (7) we must lower bound the conditional probability of a hit even if the planner spends selectively. We do this twice, once for each term of the threshold. In each case $A'$ denotes the coefficient being tested.
+
+\paragraph{Conditional laws.}
+Fix $i$ and condition on $\mathcal H_i$. Under the original conditional law the future states are independent. At positions with revealed signals they have their posterior laws. Beyond a finite window the unseen pairs retain their original joint law. Change each of these independent laws as follows. Let $\mathcal L_n$ be the logarithm of the density of the changed law relative to the original law through step $n$, with $\mathcal L_0=0$.
+\begin{enumerate}
+\item For $A'=1/s_0$ we need only treat $s_0<1$, since $A\le1$ was settled above. Reveal every signal, set $s=s_0$ and multiply each posterior law by $e^{sX-f_s(Z)}$. By the definition of $s_0$ and continuity, $F(s)=0$. Here
+\[
+       \mathcal L_n=sU_n-\sum_{j=1}^n f_s(Z_{i+j}).
+\]
+\item For $A'=(1-\ell I)/\kap$ use $\mathcal H_i=\calF_i$ and $s=\kap$. Apply the same posterior change for $L_i$ steps. Thereafter multiply the original joint pair law by $e^{\kap X}$, normalized since $\E r^\kap=1$. Then
+\[
+       \mathcal L_n=\kap U_n-\sum_{j=1}^{n\wedge L_i} f_\kap(Z_{i+j}).
+\]
+\end{enumerate}
+In particular the density at time $n$ is $e^{\mathcal L_n}$ even when future signals have already been revealed. Write $\wt\PP_i,\wt\E_i$ for the changed law and expectation, leaving the initial information at its original distribution.
+
+\paragraph{Averaging the signals.}
+For the change of measure at a crossing we keep $\mathcal H_i$ fixed. To bound the \emph{mean cost} of crossing, integrate out the revealed signals and use the smaller, sequential filtration of future pairs observed one at a time under $\wt\PP_i$. In that filtration the pairs are independent. In the posterior part, the signal retains its original marginal and the state has its tilted posterior. The mean increment of $\mathcal L_n$ there is
+\[
+              \gamma_s=sF'(s)-F(s).
+\]
+It is an average of relative entropies. It is zero precisely when $X$ is determined by $Z$, in which case every such increment vanishes identically. This exception cannot occur in case 1, since then $F(s)=s\E X$ and $s_0=1$. Beyond a finite window the mean is $\kap\E[r^\kap X]>0$ by strict convexity. In both cases increments are uniformly bounded since the alphabets are finite.
+
+\subsection{A pointwise comparison at first passage}\label{pointwise}
+Set $T=\lceil\log i\rceil+K$ for a fixed integer $K\ge1$ and define
+$\tau_j=\inf\{n\ge0:\mathcal L_n\ge j\}$, so $\tau_0=0$. We use $\inf\varnothing=\infty$. Let $B_0$ bound the absolute increments of $\mathcal L_n$ and let $b=\max X>0$. The overshoot of any crossed level is at most $B_0$. Put
+\[
+ P_i=\sum_{k=1}^T [b(\tau_T-\tau_{T-k})-e^{(k-1)/2}]_+,\qquad
+ G_i=\wt\E_i[(U_{\tau_T}-P_i)\one_{\{\tau_T\le H\}}\mid\mathcal H_i].
+\]
+Only values on $\{\tau_T\le H\}$ are used here. The next subsection proves finiteness of all these stopping times under the changed law. We will show
+\[
+ i\theta_i\ge C_K^{-1}(G_i-z_i),\qquad
+ \E G_i\ge A'\log i+K/s-C_0.                                  \tag{8}
+\]
+The multiplier $C_K$ can grow with $K$. The additive error $C_0$ is independent of $K$. For each $K$ the estimates hold from some index $i_0(K)$ onward.
+
+\paragraph{Returning to the original law.}
+For $0\le j<T$ write $A_j=\{\tau_{T-j}\le H,\ U_{\tau_{T-j}}\ge z_i\}$. Each $A_j$ is contained in $E_i$. Partition $A_j$ by $\tau_{T-j}=n$ for $1\le n\le H$. On each piece the density back to the original law is $e^{-\mathcal L_n}\ge e^{-T+j-B_0}$. All indicators on that piece use only the initial information and the first $n$ steps. Thus
+\[
+ \theta_i\ge e^{-T+j-B_0}\wt\PP_i(A_j\mid\mathcal H_i).
+\]
+Multiply by $e^{-j/2}$ and sum. Since $e^T\le i e^{K+1}$, we obtain
+\[
+ \wt\E_i\!\left[\sum_{j=0}^{T-1} e^{j/2}\one_{A_j}\,\middle|\,\mathcal H_i\right]
+ \le \frac{e^{K+1+B_0}}{1-e^{-1/2}}\,i\theta_i=C_K i\theta_i.
+\]
+
+\paragraph{Recovering the shortfall in spending.}
+On $\tau_T\le H$ and $U_{\tau_T}\ge z_i$ choose the first $k\in\{1,\ldots,T\}$ with $U_{\tau_{T-k}}<z_i$. Such a $k$ exists since $U_0=0<z_i$. Then $A_{k-1}$ occurs and
+\[
+ U_{\tau_T}-z_i\le b(\tau_T-\tau_{T-k})\le e^{(k-1)/2}+P_i.
+\]
+The term indexed by $j=k-1$ contributes exactly the exponential on the right. If $U_{\tau_T}<z_i$ no payment is needed. The sum inside the expectation thus dominates $(U_{\tau_T}-P_i-z_i)\one_{\{\tau_T\le H\}}$. Taking its conditional expectation gives at least $G_i-z_i$, because $z_i$ is known and nonnegative. This proves the first assertion of (8).
+
+\subsection{Uniform bounds for the passage times}\label{gaps}
+All estimates here use the sequential filtration after averaging the signals. Let $\mu>0$ be a common lower bound on the positive mean increments of $\mathcal L_n$ in the case under consideration. For $1\le k\le T$ define the gaps
+\[
+                       J_k=\tau_T-\tau_{T-k}.
+\]
+We claim that constants $C_1,c_1>0$ independent of $i,K,k$ satisfy
+\[
+             \wt\PP_i(J_k>n)\le e^{-c_1n}\qquad(n\ge C_1 k).
+\]
+
+\paragraph{The initial passage.}
+Start with $k=T$. The only possible zero-mean increments form an initial stretch of length $L_i\le\ell T$ in case 2. For $n\ge C_1 T$ choose $C_1$ larger than $2\ell$ and $4/\mu$. The mean of $\mathcal L_n$ is then at least $\mu n/2\ge T+\mu n/4$. The event $\tau_T>n$ implies $\mathcal L_n<T$. Hoeffding's inequality for independent increments bounded by $B_0$ gives the claim, for example with $c_1=\mu^2/(32B_0^2)$. In particular $\tau_T$ and the earlier passage times are finite almost surely.
+
+\paragraph{Passage from an intermediate level.}
+If $k<T$, partition by $\tau_{T-k}=m$. This event is measurable in the first $m$ pairs of the sequential filtration. The following $n$ increments remain independent with their specified, possibly time-dependent, laws. If the initial stretch was deterministic zero it has ended by time $m$, since $T-k>0$. The additional distance needed is at most $k$. A total increment of at least $k$ by time $m+n$ therefore forces $\tau_T\le m+n$, including the case of a coincident crossing. The same lower-tail estimate applies for $n\ge C_1 k$. Average over $m$.
+
+\paragraph{Controlling the penalty.}
+Write $u_k=e^{(k-1)/2}$. Since $J_k$ is integer valued,
+\[
+ \wt\E_i[bJ_k-u_k]_+
+    \le b\sum_{n\ge\lfloor u_k/b\rfloor}\wt\PP_i(J_k>n).
+\]
+For $k$ large enough, $\lfloor u_k/b\rfloor\ge C_1 k$ and the right side is at most $b e^{-c_1\lfloor u_k/b\rfloor}/(1-e^{-c_1})$. These bounds are summable over $k$. The finitely many other $k$ cost at most $b(C_1 k+1+(1-e^{-c_1})^{-1})$ each. It follows that $\sup_{i,K}\wt\E_i P_i<\infty$.
+
+\paragraph{Truncation.}
+Fix $D>2C_1$. Whenever $\log i\ge K+1$ we have $T\le2\log i$ and $H\ge C_1T$. The $k=T$ estimate and $|U_n|\le n\max|X|$ give
+\[
+ \wt\E_i[|U_{\tau_T}|\one_{\{\tau_T>H\}}]\le C_2(H+1)e^{-c_1 H}.
+\]
+The constants are uniform. Increasing $K$ merely delays the index from which the estimate applies.
+
+\subsection{Why equality still forces failure}\label{prefix}
+It remains to compute the mean of $G_i$ and charge its fluctuations against the budget. From Section~\ref{gaps},
+\[
+                  \E G_i\ge\wt\E_i U_{\tau_T}-C_3
+\]
+for $\log i\ge K+1$, with $C_3$ independent of $K$. Here the expectation on the left is under the original law of the initial information, which the change of measure preserves.
+
+\paragraph{The stopped sum.}
+Put $M=\infty$ in case 1 and $M=L_i$ in case 2. In the sequential filtration, $\{\tau_T\ge j\}$ depends only on the first $j-1$ future pairs. For $j\le M$ the signal at $j$ has its original law under $\wt\PP_i$, independently of those pairs. Bounded summands and the finite mean of $\tau_T$ justify the exchange
+\[
+ \begin{aligned}
+ \wt\E_i\sum_{j=1}^{\tau_T\wedge M} f_s(Z_{i+j})
+ &=\sum_{1\le j\le M}\wt\E_i[\one_{\{\tau_T\ge j\}}f_s(Z_{i+j})]\\
+ &=F(s)\sum_{1\le j\le M}\wt\PP_i(\tau_T\ge j)
+ =F(s)\wt\E_i(\tau_T\wedge M).
+ \end{aligned}
+\]
+Using this identity before averaging over the revealed signals would be unjustified. In case 1 the mean is zero. In case 2 it is at least $-I L_i$. The identity for $\mathcal L_n$ and $\mathcal L_{\tau_T}\ge T$ give respectively
+\[
+ \wt\E_i U_{\tau_T}\ge T/s_0,\qquad
+ \wt\E_i U_{\tau_T}\ge(T-I L_i)/\kap.
+\]
+Since $L_i\le\ell\log i$, these bounds establish the second assertion of (8).
+
+\paragraph{Using every prefix.}
+The variable $G_i$ depends only on the signals among the next $H$ positions. Indeed, on the truncated event all the crossing times are determined by these positions and the corresponding state draws, which are integrated out. Neither the policy nor its past appears in $G_i$. On that event $P_i\le bTH$, so $|G_i|=O_K(\log^2 i)$. Apply Section~\ref{overlap} with $p=2$ and $v_i=(i\log i)^{-1}$ for $i\ge2$. The weighted centered sum converges. Set $v_1=v_2$ and use the prefix identity in Section~\ref{trials}. Omitting index 1 costs only a bounded term. Thus for $h_i\le A\log i+C_h$,
+\[
+ C_K\sum_{i=2}^n\frac{\theta_i}{\log i}
+ \ge\sum_{i=2}^n v_i\big((A'-A)\log i+K/s-C_0-C_h\big)-O_K(1)
+\]
+almost surely, with a path-dependent remainder absorbing finitely many early indices. For $A\le A'$ choose $K$ large enough that $K/s>C_0+C_h$. The sum on the right diverges even at equality. This contradicts (7) on the event of summable exposure. That event has probability zero. Together the two cases prove Theorem~\ref{sharp}. \hfill$\square$
+
+\section{A sharp boundary test with noisy forecasts}\label{sec:noise}
+To resolve smaller corrections to the leading credit, retain $F,I$ from Theorem~\ref{sharp} and allow nonnegative nondecreasing integer lengths $L_i=O(\log(i+1))$.
+
+\begin{theorem}[Noisy boundary test]\label{noise}
+Assume $F(1)<0$. Write
+\[
+ S_i=\sum_{j=i+1}^{n_i} f_\kap(Z_j),\qquad
+ Z_i^*(t)=\max\{t,(t+S_i)/\kap\},\qquad
+ \gamma=\kap F'(\kap)-F(\kap).
+\]
+Let $t_i$ be nondecreasing with $t_i\sim\log i$ and suppose
+$\limsup_i\gamma L_i/\log i<1$.
+For $h_i=\E Z_i^*(t_i)+O(1)$ with $h_i\ge c$, positive survival is feasible if and only if
+\[
+                            \sum_i e^{-t_i}<\infty.                     \tag{9}
+\]
+The almost-sure statements in Theorem~\ref{sharp} hold on the respective sides.
+\end{theorem}
+
+\paragraph{Interpretation.}
+Equation (5) separates the visible part of exposure from the remainder. The first branch of $Z_i^*(t)$ sets the cost for the visible part to first order. For the tail, conditioning at installation gives
+\[
+      \E\!\left[e^{\kap(W_i-z_i)}\mid\calF_i\right]=e^{S_i-\kap z_i}.
+\]
+The second branch reduces this quantity to $e^{-t}$. Taking the larger of the two costs at each realization of the signals, then taking its expectation, is essential. Replacing $S_i$ by its mean before taking the maximum would lose a correction of order $\sqrt{\log i}$ at the crossover.
+
+\paragraph{Why the proof changes.}
+The construction of Section~\ref{proof} uses a moment $s<\kap$ for $R_{n_i+1}$. At the boundary a fixed loss in that exponent is too expensive. We instead inject the tail terms into a forward recursion at the moment each forecast window ends. The recursion has a useful identity at exponent $\kap$ even though the $\kap$th moment of the infinite product sum need not be finite. Lemma~\ref{sum} establishes that identity and a pathwise summability test.
+
+For necessity, the event of summable exposure may depend on the entire future. Conditioning on this event at the start would destroy the required independence. We first bound expectations with the event present as an indicator. Only after the likelihood estimates do we condition on it.
+
+\paragraph{Two roles for the hypotheses.}
+Negative $F(1)$ bounds the cost of controlling the visible part. The bound on $\gamma L_i$ permits likelihood truncation below $i$ in Section~\ref{remove}. Both hypotheses apply at the crossover in Section~\ref{cross}.
+
+\paragraph{Beyond the transition.}
+For $F(1)<0$, let $\ell_c=(1-\kap)/I$. When $\ell>\ell_c$ and $L_i=\lfloor\ell\log i\rfloor$, the budget $h_i=\log i+b\log\log i+O(1)$ works exactly for $b>1$. Indeed choose $\ell'\in(\ell_c,\ell)$ with $\gamma\ell'<1$, possible by Section~\ref{cross}. Use this shorter window for sufficiency. At $t_i=\log i+b\log\log i$ the random variable $S_i+(1-\kap)t_i$ for that window has mean at most $-\delta\log i$ eventually for some $\delta>0$. Hoeffding and bounded increments give its positive part expectation $O(1)$, so $\E Z_i^*(t_i)=t_i+O(1)$. Apply (9). For necessity use $e^{-z_i}\ge e^{-t_i-K}(1+t_i+K-z_i)$ with $t_i+K\ge h_i$, and the decreasing-weight argument in Section~\ref{trials}.
+
+\subsection{The correction at the crossover}\label{cross}
+By convexity, $F(\kap)\le\kap F(1)<0$. Thus $I>0$ and $s_0=1$. Put $\ell_c=(1-\kap)/I$ and $\sigma_f^2=\operatorname{Var}(f_\kap(Z))$. Since $\E e^{f_\kap(Z)}=1$ and $\E f_\kap=-I<0$, we have $\sigma_f>0$. Convexity also gives
+\[
+ F'(\kap)\le\frac{F(1)+I}{1-\kap},\qquad
+ \gamma\ell_c\le 1+\frac{\kap F(1)}{I}<1.
+\]
+At $L_i=\lfloor\ell_c\log i\rfloor$, the budget
+\[
+ h_i=\log i+\frac{\sigma_f}{\kap}\sqrt{\frac{\ell_c\log i}{2\pi}}
+            +b\log\log i+O(1)                                      \tag{10}
+\]
+permits survival exactly for $b>(1+1/\kap)/2$.
+
+\paragraph{Computing the expected maximum.}
+Take $t_i=\log i+\beta\log\log i$ eventually, choosing the first few terms to make the sequence nondecreasing. Write
+\[
+ Z_i^*(t_i)=t_i+\kap^{-1}[S_i+(1-\kap)t_i]_+.
+\]
+The quantity inside the brackets has mean $a=(1-\kap)\beta\log\log i+O(1)$ and standard deviation $v=\sigma_f\sqrt{L_i}$. For a standard normal $N$ we have
+\[
+ \big|\E[S_i+(1-\kap)t_i]_+-\E[a+vN]_+\big|
+ \le \frac{\E|f_\kap(Z)+I|^3}{\sigma_f^2}.
+\]
+Indeed positive-part expectations are integrals of upper tails. Their difference is at most $v$ times the integrated absolute difference of the standardized distribution functions. Apply \citet[Theorem 1.1]{Goldstein} to the $L_i$ centered summands. The factor $\sqrt{L_i}$ cancels. All moments exist by finiteness of the alphabets.
+
+With $\varphi,\Phi$ the standard normal density and distribution function,
+\[
+ \E[a+vN]_+=v\varphi(a/v)+a\Phi(a/v)
+ =v/\sqrt{2\pi}+a/2+O(a^2/v).
+\]
+Here $a^2/v=o(1)$. The coefficient of $\log\log i$ in $\E Z_i^*(t_i)$ is therefore $\beta(1+(1-\kap)/(2\kap))=\beta(1+1/\kap)/2$. The series in (9) converges exactly for $\beta>1$, proving the strict condition in (10).
+
+\paragraph{A noisy alarm.}
+In the binary environment of Section~\ref{sec:reversal} let a hard state always trigger an alarm and an easy one trigger it with probability $9/20$. Then $e^{30F(1)}=4^{-11}(169/76)^{19}<1$. The values of $f_\kap$ are $\log(49/38)$ and $-\log2$ with probabilities $19/30$ and $11/30$. Equation (10) gives $\ell_c\simeq5.36832$, square-root coefficient $0.84399$ and $b>1.5$. With perfect information $f_\kap=\kap X$ and the corresponding coefficient is $0.76705$.
+
+\subsection{A forward recursion for the tail terms}\label{summability}
+Use the sequential filtration $\mathcal G_j=\sigma(U,(D_k,Z_k)_{k\le j})$. In this filtration $r_j$ is independent of $\mathcal G_{j-1}$. The term we add at $j$ can depend on $r_j$ and $Z_j$.
+
+\begin{lemma}\label{sum}
+For $\mathcal G_j$-measurable $b_j\in[0,K]$ put
+\[
+ Y_0=0,\qquad Y_j=r_jY_{j-1}+b_j,\qquad
+ \delta_j=Y_j^\kap-(r_jY_{j-1})^\kap.
+\]
+Then $0\le\delta_j\le b_j^\kap$ and
+\[
+ \sum_{j\ge1} b_j R_{j+1}=\sum_{j\ge1}Y_j,\qquad
+ \left\{\sum_jY_j<\infty\right\}=\left\{\sum_j\delta_j<\infty\right\}
+ \quad\text{almost surely}.                                         \tag{11}
+\]
+\end{lemma}
+\begin{proof}
+Subadditivity gives the bound on $\delta_j$. Expand $Y_j=\sum_{k\le j}b_k\prod_{l=k+1}^j r_l$ and exchange the nonnegative sums to obtain the first identity.
+
+For any stopping time $\tau$ in this filtration the event $\{\tau\ge j\}$ is known at $j-1$. Since $\E r^\kap=1$,
+\[
+ \E Y_{n\wedge\tau}^\kap
+ =\sum_{j=1}^n\E[\one_{\{\tau\ge j\}}\delta_j].
+\]
+Indeed the remaining increment is $(r_j^\kap-1)Y_{j-1}^\kap$, whose conditional mean at $j-1$ is zero. Likewise $b_j\ge0$ gives
+\[
+ \E Y_{n\wedge\tau}\ge(\E r-1)
+       \sum_{j=1}^n\E[\one_{\{\tau\ge j\}}Y_{j-1}].
+\]
+Both formulas include the crossing step. Neither requires independence between $b_j$ and $r_j$.
+
+First take $\tau=\inf\{j:Y_j>M\}$. The stopped process is bounded by $M(1+\max r)+K$. Let $n$ increase in the two estimates. Since $\E r>1$, both stopped sums have finite expectations. On $\{\tau=\infty\}$ this gives finiteness of both original series almost surely. Taking the union over integer $M$ proves the claim on all bounded paths, which include paths with summable $Y_j$.
+
+Conversely take $\tau=\inf\{j:\sum_{k\le j}\delta_k>M\}$. The first identity gives $\sup_n\E Y_{n\wedge\tau}^\kap\le M+K^\kap$. The stopped process $Y_{n\wedge\tau}^\kap$ is a nonnegative submartingale by the same increment calculation. It therefore converges almost surely to a finite limit. On $\{\sum\delta_j\le M\}$ the original path is bounded and hence summable by the preceding paragraph. Take the union over integer $M$.
+\end{proof}
+
+\subsection{Sufficiency at the critical exponent}\label{boundarysup}
+Assume $\sum_i e^{-t_i}<\infty$. The window $L_i$ is nondecreasing, so its end $n_i=i+L_i$ is strictly increasing. Each request made at $i$ is fully measurable in $\mathcal G_{n_i}$ by the time the window closes. This is where we may insert a term into the recursion of Lemma~\ref{sum}.
+
+\paragraph{An affordable request in expectation.}
+Put $H_i=\E[T_i\mid\calF_i]$ with $T_i$ from (5). For fixed $K_0>0$ request the least positive multiple $\widehat z_i$ of $c$ at least
+\[
+ \max\{t_i-K_0+\log(1+H_i),\ (t_i-K_0+S_i)/\kap\}.
+\]
+The variable $H_i$ is a sum of exponentials of partial sums of $f_1(Z)$ over lengths $0,\ldots,L_i-1$. Because $F(1)<0$, the derivative at zero of $\alpha\mapsto\E e^{\alpha f_1(Z)}$ is strictly negative. Choose $0<\alpha<1$ with $\lambda=\E e^{\alpha f_1(Z)}<1$. Subadditivity gives
+\[
+ \E H_i^\alpha\le\sum_{k=0}^{L_i-1}\lambda^k\le(1-\lambda)^{-1}.
+\]
+Thus $\sup_i\E\log(1+H_i)<\infty$, for instance by Jensen applied to $(1+H_i)^\alpha$.
+
+Eventually $t_i\ge K_0$. Subtracting $K_0$ from the argument of $Z_i^*$ decreases both branches by at least $K_0$. It follows that
+\[
+ \E\widehat z_i\le\E Z_i^*(t_i)-K_0+c+\E\log(1+H_i).
+\]
+Choose $K_0$ so the right side is eventually at most $h_i-1$. The requests are $O(\log(i+1))$ for fixed $K_0$ and depend only on the window. Section~\ref{overlap} gives centered cumulative error $o(n)$, so the linear saving suffices and only finitely many requests are cut.
+
+\paragraph{Exposure before and after the window.}
+The first branch gives $\E[e^{-\widehat z_i}T_i]\le e^{K_0-t_i}$, so the visible contributions sum almost surely. For the tail put $b_{n_i}=e^{W_i-\widehat z_i}$, with $b_j=0$ at unused indices. Then
+\[
+ \E[b_{n_i}^\kap\mid\calF_i]
+ =e^{S_i-\kap\widehat z_i}\le e^{K_0-t_i}.
+\]
+Thus $\sum_j b_j^\kap<\infty$ almost surely. Replacing $b_j$ by $\min(b_j,1)$ changes only finitely many terms and puts the sequence under Lemma~\ref{sum}. The increments $\delta_j$ sum by subadditivity, hence the tail exposure sums by (11). Restoring the finitely many terms and clipping the requests preserve (4), proving sufficiency.
+
+\subsection{Necessity on an event of positive probability}\label{local}
+Suppose a fixed policy satisfies (4) on an event of positive probability. We show that the series in (9) must converge. The tail coefficients $e^{W_i-z_i}$ may be unbounded outside that event, and the policy can depend on the signals through $n_i$. We address these two problems separately.
+
+\paragraph{Bounding two random sums.}
+On the event of (4), both $\sum_i e^{-z_i}$ and $\sum_i e^{W_i-z_i}$ are finite, since $R_{i+1}\ge1$ and $R_{i+1}\ge e^{W_i}$ by (5). There is a deterministic $K$ such that the event
+\[
+ G_0=\{\textstyle\sum_i e^{-z_i}R_{i+1}<\infty\}
+       \cap\{\textstyle\sum_i e^{-z_i}\le K,\ \sup_i e^{W_i-z_i}\le K\}
+\]
+has positive probability. Use $b_{n_i}=\min(K,e^{W_i-z_i})$, with zero elsewhere. These variables are $\mathcal G_{n_i}$-measurable. On $G_0$ the truncation is inactive and $\sum_j b_jR_{j+1}<\infty$. By (11) we can choose deterministic $M$ so that
+\[
+ G=G_0\cap\{\textstyle\sum_j\delta_j\le M\},\qquad \PP(G)>0.
+\]
+The event $G$ can depend on every state and signal. Define stopped increments
+\[
+ \delta'_j=\delta_j\one_{\{\sum_{k<j}\delta_k\le M\}},\qquad d_j=\E\delta'_j .
+\]
+They agree with $\delta_j$ on $G$. On every path their sum is at most $M+K^\kap$, since the crossing increment is included only once. Hence $\sum_jd_j\le M+K^\kap$ under the original, unconditional law.
+
+\paragraph{A likelihood for the observed window.}
+Define
+\[
+ \Lambda_i=\exp(\kap W_i-S_i),\qquad M_i=\exp(S_i-\kap z_i).
+\]
+The variable $M_i$ is known at installation. Conditional independence of the states given the visible signals yields $\E[\Lambda_i\mid\calF_i]=1$. On $G$,
+\[
+     b_{n_i}^\kap=\Lambda_i M_i,\qquad
+     \Lambda_i M_i^{1/2}=\Lambda_i^{1/2}b_{n_i}^{\kap/2}.
+\]
+The likelihood shifts weight toward paths having a large product of odds relative to the forecast. We first control the left side in expectation on $G$. A separate estimate will then remove the factor $\Lambda_i$ without assuming independence from $G$.
+
+\subsection{An estimate under the changed law}\label{weighted}
+Set
+\[
+ \rho=\max\{\E r^{\kap/2},\E e^{f_\kap(Z)/2}\},\qquad
+ D'_j=\sum_{k\le j}\rho^{j-k}d_k.
+\]
+Both expectations are strictly below one. Apply strict Jensen to the square root of $r^\kap$ and of $e^{f_\kap(Z)}$, each nonconstant with expectation one. It follows that $\sum_j D'_j=(1-\rho)^{-1}\sum_kd_k<\infty$. We claim
+\[
+ \E[\one_G\Lambda_i M_i^{1/2}]
+ \le \sum_{k\le n_i}\rho^{n_i-k}\sqrt{d_k}
+ \le (1-\rho)^{-1/2}\sqrt{D'_{n_i}} .                               \tag{12}
+\]
+
+\paragraph{Expanding in past increments.}
+Write $n=n_i$. The definition of $\delta_j$ gives the exact recursion
+\[
+ b_n^\kap\le Y_n^\kap
+ =\sum_{k=1}^n\delta_k\prod_{l=k+1}^n r_l^\kap .
+\]
+Take square roots using $\sqrt{\sum x_k}\le\sum\sqrt{x_k}$ for $x_k\ge0$. Multiply by $\one_G\sqrt{\Lambda_i}$ and replace each $\delta_k$ by $\delta'_k$ on $G$. Only then drop $\one_G$. The left side of (12) is bounded by the sum of expectations of
+\[
+            \sqrt{\Lambda_i\delta'_k}\prod_{l=k+1}^n r_l^{\kap/2}.
+\]
+
+\paragraph{Splitting at index $k$.}
+Write $A_l=e^{\kap X_l-f_\kap(Z_l)}$ for $i<l\le n$ and $A_l=1$ elsewhere. Then $\Lambda_i=\prod_{l=1}^n A_l$ and $\E A_l=1$. The part through $k$ is $\mathcal G_k$-measurable. Cauchy--Schwarz gives
+\[
+        \E\sqrt{\delta'_k\prod_{l=1}^k A_l}
+        \le\sqrt{d_k}\left(\E\prod_{l=1}^k A_l\right)^{1/2}=\sqrt{d_k}.
+\]
+No independence of the two factors inside this expectation is used. Each future pair is independent of $\mathcal G_k$ and of the other future pairs. A factor with $k<l\le i$ contributes $\E r^{\kap/2}$. Within the window the contribution is
+\[
+ \E[r_l^{\kap/2}\sqrt{A_l}]
+ =\E[r_l^\kap e^{-f_\kap(Z_l)/2}]=\E e^{f_\kap(Z)/2}.
+\]
+Thus each summand is at most $\sqrt{d_k}\rho^{n-k}$. The last inequality in (12) follows by Cauchy--Schwarz with weights $\rho^{n-k}$.
+
+\subsection{Removing the likelihood without conditioning on success}\label{remove}
+Fix $K_1>0$ and put $w_i=e^{-t_i}$, $S(n)=\sum_{i\le n}w_i$, and
+\[
+              \phi_i=[(t_i+K_1+S_i)/\kap-z_i]_+ .
+\]
+This quantity is $\calF_i$-measurable and bounded by $C\log(i+1)$ since $z_i\ge0$. From $[x]_+\le(2/\kap)e^{\kap x/2}$ we get
+$w_i\phi_i\le(2/\kap)e^{K_1/2}\sqrt{w_iM_i}$. Thus (12) gives
+\[
+ \E\left[\one_G\sum_{i\le n}w_i\Lambda_i\phi_i\right]
+ \le C\sum_{i\le n}\sqrt{w_iD'_{n_i}}\le C'\sqrt{S(n)} .             \tag{13}
+\]
+The last step uses Cauchy--Schwarz, distinct indices $n_i$ and summability of $D'_j$.
+
+\paragraph{Truncating a rare large likelihood.}
+Choose $0<\alpha<1$ and $\epsilon>0$ so that $\gamma L_i\le(\alpha-\epsilon)\log i$ eventually. Define
+\[
+ \Lambda'_i=\Lambda_i\one_{\{\Lambda_i\le i^\alpha\}},\qquad
+ a'_i=\E[\Lambda'_i\mid\calF_i]\le1 .
+\]
+Under the law with density $\Lambda_i$, the $L_i$ pairs in the window are independent. Their signal marginals are unchanged, with posterior state laws tilted by $e^{\kap X-f_\kap(Z)}$. Thus $\log\Lambda_i$ is a sum of $L_i$ bounded increments with mean $\gamma$ each. Hoeffding yields, for some $\eta>0$,
+\[
+ \E(1-a'_i)=\E[\Lambda_i\one_{\{\log\Lambda_i>\alpha\log i\}}]
+ \le \exp\big(-c_0\epsilon^2\log^2 i/L_i\big)=O(i^{-\eta}).
+\]
+The displayed estimate applies to nonempty windows with nonconstant increments. Empty windows and deterministic zero increments have zero tail. Since $w_i=i^{-1+o(1)}$, the sum of $\E[w_i\phi_i(1-a'_i)]$ is finite.
+
+\paragraph{Fluctuations.}
+Put $U'_i=w_i\phi_i(\Lambda'_i-a'_i)$. This has conditional mean zero given $\calF_i$, is measurable in $\mathcal G_{n_i}$, and satisfies
+\[
+ \E (U'_i)^2\le C w_i^2\log^2(i+1)i^\alpha
+\]
+because $\E[(\Lambda'_i)^2\mid\calF_i]\le i^\alpha\E[\Lambda_i\mid\calF_i]=i^\alpha$. For $j>i$ and $j\ge n_i$, $\mathcal G_{n_i}\subseteq\calF_j$, giving $\E U'_iU'_j=0$. The terms can share a long spending history. Orthogonality here follows from the conditional mean, even with that dependence.
+
+\subsection{The weighted budget contradiction}\label{finishnoise}
+Each index has at most $O(\log(i+1))$ remaining covariance partners. For earlier partners $k<i$, one needs $k+L_k>i$, which forces $i-k=O(\log(i+1))$. Using $2|xy|\le x^2+y^2$ and $\alpha<1$ gives
+\[
+ \sup_n\E\left|\sum_{i\le n}U'_i\right|^2
+ \le C\sum_i w_i^2\log^3(i+1)i^\alpha<\infty.
+\]
+Use the exact decomposition
+\[
+       w_i\phi_i=w_i\phi_i\Lambda'_i-U'_i+w_i\phi_i(1-a'_i).
+\]
+Multiply by $\one_G$, sum and take expectations. The first term is covered by (13) because $0\le\Lambda'_i\le\Lambda_i$. The second is bounded in absolute expectation after summing, by Cauchy--Schwarz. The third has summable expectation. Dividing by $\PP(G)>0$ gives $\E_G\sum_{i\le n}w_i\phi_i=O_G(1+\sqrt{S(n)})$, with $\E_G$ denoting expectation conditional on $G$.
+
+\paragraph{Combining the two branches.}
+The remaining positive part satisfies $w_i[t_i+K_1-z_i]_+\le e^{K_1-z_i}$. Its sum is bounded by $e^{K_1}K$ on $G$. The positive part of a maximum is at most the sum of the positive parts. Thus
+\[
+ \sum_{i\le n}w_i\E_G[(Z_i^*(t_i+K_1)-z_i)_+]
+                   =O_G(1+\sqrt{S(n)}).                              \tag{14}
+\]
+For $Q_i=Z_i^*(t_i+K_1)$ the weighted centered sum $\sum_{i\le n}w_i(Q_i-\E Q_i)$ has uniformly bounded second moment. Indeed $Q_i$ depends only on the window, has size $O(\log(i+1))$, and the variance bound now uses $\sum_iw_i^2\log^3(i+1)<\infty$. By Cauchy--Schwarz, conditioning on $G$ changes the mean of the weighted sum by at most a constant independent of $n$.
+
+\paragraph{A lower bound for the same sum.}
+Choose $K_1\ge1+\sup_i|h_i-\E Z_i^*(t_i)|$. Both branches increase by at least $K_1$ when $t_i$ is increased by $K_1$, so $\E Q_i-h_i\ge1$. The weights are decreasing, and Section~\ref{trials} gives $\sum_{i\le n}w_i z_i\le\sum_{i\le n}w_i h_i$ pathwise. Dropping the positive part on the left of (14) therefore gives the lower bound
+\[
+                \sum_{i\le n}w_i(\E Q_i-h_i)-O_G(1)\ge S(n)-O_G(1).
+\]
+If $S(n)\to\infty$ this is incompatible with (14). This proves necessity and completes the proof of Theorem~\ref{noise}. \hfill$\square$
+
+\section{Information summaries and practical scale}\label{sec:scope}
+\subsection{Matching both accuracy and mutual information}
+A single mutual information value uses one prior. It is different from comparing the information carried about every auxiliary variable, as in the less-noisy order. To see this concretely, retain the odds and prior of Section~\ref{sec:reversal} and consider binary alerts with false-positive probability $f$ and hit probability $t=.1+2f$, $0\le f\le.45$. All have Bayes accuracy $70\%$. With binary entropy $H$ in nats the mutual information is
+\[
+ M_f=H((.1+4f)/3)-\{H(.1+2f)+2H(f)\}/3.
+\]
+Let $F_f$ be the corresponding forecast functional. The following values are rounded.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$f$ & $M_f$ & $F_f(1/2)$ & $F_f(8/15)$\\
+\midrule
+0    & .037784 & $-.010817$ & $+.004426$\\
+.14  & .035578 & $-.016173$ & $-.001725$\\
+.15  & .037130 & $-.016964$ & $-.002618$\\
+.16  & .038766 & $-.017798$ & $-.003559$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}
+At $A=15/8$ and $\ell=6$, two such channels with identical mutual information have opposite survival feasibility.
+\end{prop}
+\begin{proof}
+By continuity, $M_{.15}<M_0<M_{.16}$ gives $f_*\in(.15,.16)$ with $M_{f_*}=M_0$. For fixed $s$, $F_f(s)$ is concave in $f$. Each column contributes $u\log(v/u)$ with $u=\PP(Z=z)$ and $v=\E[r^s\one_{\{Z=z\}}]$ affine, a perspective of the logarithm. The strict decreases in the two right columns from $.14$ to $.15$ therefore continue past $.15$. Hence $F_{f_*}(8/15)<0$ and $-F_{f_*}(1/2)>1/96$. These give both strict inequalities in Theorem~\ref{sharp}. At $f=0$, $F_0(8/15)>0$ rules out survival.
+\end{proof}
+The comparisons can be checked without numerical root finding. The joint weights (hard, easy) out of 300 are $(10+2k,2k)$ and $(90-2k,200-2k)$ for $k=100f$. Exponentiating $300M_f$ and $300F_f(s)$ gives products with integer powers. The accompanying code bounds $4^{8/15}$ between 2.094588 and 2.094589 by fifteenth powers, and uses $e<3$ to certify the comparison with $1/96$. The matching false-positive probability is approximately $.154060557$.
+
+\paragraph{Interpretation.}
+A cue can be valued through its effect on long-run growth \citep{BL,DMB}. In this problem the criterion is instead loss of all future opportunities. The relevant divergence in (1) compares the ordinary signal marginal with the marginal under a tilt toward difficult paths. A second functional, $s_0$, also enters. Equal mutual information fixes neither requirement in general.
+
+\subsection{A ceiling on the probability of reaching level 1,000}
+Write $q_N^0$ for the conditional probability of reaching $N$ when $a_i=0$ everywhere. A common trajectory up to any killing gives $q_N\le q_N^0$. The recurrence in Lemma 1 with killing suppressed yields
+\[
+ q_N^0=\left(1+\sum_{j=1}^{N-1}\prod_{k=1}^j r_k\right)^{-1}.
+\]
+As $A\to\infty$ at fixed $N$, the rule $m_i=1+\lfloor A\log i/c\rfloor$ makes $a_i\to0$ for $i\ge2$. The first roster is irrelevant. Therefore $C_N=\E q_N^0$ is the common supremum over budgets, by bounded convergence. The four possible values of $q_3^0$ are $16/21,4/9,1/6,1/21$ with probabilities $4/9,2/9,2/9,1/9$, giving $C_3=272/567<1/2$.
+
+\paragraph{A numerical enclosure at level 1,000.}
+Define $g_0(x)=1/x$ and $g_{n+1}(x)=\E g_n(1+rx)$. Iteration composes independent maps $x\mapsto1+rx$ in reverse order. Reversing a finite iid sequence does not change its law, so $C_N=g_{N-1}(1)$. Integer arithmetic gives
+\[
+ \frac{5260620847171}{17592186044416}\le C_{1000}\le
+ \frac{5260620882217}{17592186044416}.
+\]
+The interval is contained in $[0.299031674283,0.299031676276]$.
+
+\paragraph{Two interpolation inequalities.}
+Each $g_n$ is an average of terms $1/(A+Bx)$, $A\ge0$, $B>0$, by composition. Each term is decreasing and convex in $x$. In $p=1/x$ it equals $p/(Ap+B)$, concave since the second derivative is $-2AB/(Ap+B)^3$. For grid points $a\le y\le b$ with $a<b$ put
+\[
+ t=(y-a)/(b-a),\qquad u=(1/a-1/y)/(1/a-1/b).
+\]
+Using the chords in the two coordinates gives
+\[
+ (1-u)g_n(a)+u g_n(b)\le g_n(y)\le(1-t)g_n(a)+t g_n(b).
+\]
+Round $u$ up and $t$ down. Monotonicity of the exact function preserves these inequalities. We can then replace the endpoints by their respective lower or upper bounds since the coefficients are nonnegative. Apply the recursion, averaging with weights $2/3$ and $1/3$, and round the resulting bounds outward. Induction starting with $g_0$ proves the enclosure.
+
+\paragraph{Implementation.}
+The program \texttt{dual.cpp} uses 6,000 equal cells per dyadic interval from 1 to $2^{76}$, with $[0,1]$ beyond the grid. Weights are multiples of $2^{-32}$ and probability bounds multiples of $2^{-44}$. Scaling coordinates by 24,000 makes both update arguments integral. The supplement gives the integer size bounds and exact enumeration checks at targets 2, 3 and 10. A separate curvature-based implementation, \texttt{ceiling.cpp}, gives the wider enclosing interval $[41098295300,41098601297]/2^{37}$.
+
+\subsection{The scale of a feasible policy}
+The threshold describes what a planner can achieve over indefinitely many stages. It offers no assurance that the constructive rule in (6) performs well before a specified target. To see the distinction, consider a policy for which the threshold does predict a positive probability of indefinite survival.
+
+\paragraph{How small positive survival can be.}
+For the alarm in Section~\ref{cross}, take $A=1.4$, $\ell=6$, $d=.99$ and the construction (6) with $s=.48$, $\epsilon=.05$. It clears the two required inequalities. In 101 iid simulated worlds the lower quartile, median and upper quartile of $\log_{10}q_{100000}$ were $-48.64,-43.87,-40.35$. The median proportion of requests cut by the budget was $60.57\%$. Each conditional probability was computed by (2), integrating over the movement draws. This example concerns the specified construction. It does not estimate an optimal policy or the reversal time of Theorem~\ref{rev}. That theorem uses different forecasts.
+
+\paragraph{What the median measures.}
+The median conditional probability was about $1.35\times10^{-44}$. Sampling a single successful walk would be prohibitively inefficient there. Evaluating (2) instead computes the probability directly for each installed environment. The median is taken over environments and signals. It need not equal the unconditional mean.
+
+\paragraph{Why the early cuts matter.}
+Clipping changes finitely many terms almost surely over the infinite sequence. That argument does not bound the location of the final cut. A finite set of heavily exposed levels can reduce the product in (2) by many orders of magnitude while its limit stays positive. In particular, the comparison of two optimal values in Section~\ref{sec:reversal} uses a different question from the performance of this one policy.
+
+\paragraph{Limits.}
+The model separates training credit from the odds of progress. It also assumes immediate installation, an unchanged environment on returns and independent losses between exposures. Correlated losses, lead times and recovery after complete loss would each require a different analysis. No real-world survival probability follows from these parameters.
+
+\paragraph{Reproducibility.}
+The accompanying programs include the original scale experiment, both ceiling calculations, the figure, the finite optimizations with rational arithmetic and the separate integer certificate. The calculations are checks of particular consequences of the model. The infinite-horizon assertions rest on the proofs in Sections~\ref{proof} and~\ref{sec:noise}.
+
+\section{Related work and discussion}
+\paragraph{Random environments and killing.}
+The exponent $\kap$ is classical in one-dimensional random environments \citep{ESZ}. Series tests for absorption or trapping appear in \citep{vDZ,PV}. State-dependent obstacles and killing also yield survival-time asymptotics \citep{GPV,Junk}. The exposure reduction here is elementary. The optimization concerns the smallest deterministic stream of credits supporting a summable random exposure under limited future information. The proof uses bounded increments and remains valid for the arithmetic two-point example.
+
+\paragraph{Channel orders.}
+Blackwell's comparison theorem \citep{Blackwell} links performance under arbitrary decision problems to stochastic postprocessing. The less-noisy order originated in broadcast channels \citep{KM}. Its divergence and local quadratic characterizations are established \citep{MP}. The less-noisy characterization follows from Theorem~\ref{sharp} and a local perturbation. The finite comparison uses a four-level decision that recovers the posterior hinge payoffs for binary states.
+
+\citet{Mu} compare many independent observations about a common hidden state, obtaining a large-sample comparison in terms of R\'enyi divergences. Here every level has a fresh state and only one signal. Increasing the target changes the number of risks and decisions. Theorem~\ref{rev} compares optimal allocations with a fixed information structure throughout. There is no strategic response or equilibrium selection, mechanisms that matter in games with irreversible failure such as that of \citet{Kirk}. Postprocessing can never improve the optimum over the original signal.
+
+\paragraph{Advance warning.}
+Logarithmic lookahead in queueing has both sufficient and necessary scales \citep{SSX,Xu}. Work on proactive allocation \citep{ETE} also quantifies the effect of prediction error on outage exponents. Our scale is logarithmic in the spatial index. Both the charge for unobserved levels and the residual cost of noise arise from one conditional law. Dynamic programming for reaching a target before extinction is well established \citep{CCL}. Section~\ref{orders} shows how a very small instance of that objective can identify an order on channels.
+
+\paragraph{What remains open.}
+User-specific forecast value and the cost of missed events have a long history in meteorology \citep{TS,BK}. In this model even a full classification table can conceal a change in feasibility. It remains to quantify the first target at which an ordering becomes permanent, give sharp finite-budget bounds specific to a channel, and characterize universal finite-target comparisons on larger input alphabets. The noisy boundary test also leaves the borderline case $F(1)=0$ unresolved.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+The research question, the conceptual model, the central motivating ideas and the direction of the research are the author's. Throughout the project, the author worked with ChatGPT (OpenAI), a large language model, as a research assistant. The mathematical formulation and derivations were developed interactively with it, and it proposed mathematical results and proof strategies, drafted proofs and text, wrote and executed numerical code, and assisted with the literature search under the author's direction. Claude (Anthropic) was then used to recompute the reported numbers independently and to review the proofs. The author independently re-derived key arguments, worked through every statement and proof in the paper line by line, and checked the computational results. The author takes full responsibility for the content, including any errors. No AI system is listed as an author.
+
+\begin{thebibliography}{99}
+
+\bibitem[Baldwin and Kain(2006)]{BK}
+Baldwin, M.~E. and Kain, J.~S. (2006).
+\newblock Sensitivity of several performance measures to displacement error, bias, and event frequency.
+\newblock \emph{Weather and Forecasting}, 21, 636--648.
+
+\bibitem[Bergstrom and Lachmann(2005)]{BL}
+Bergstrom, C.~T. and Lachmann, M. (2005).
+\newblock The fitness value of information.
+\newblock Preprint, arXiv:q-bio/0510007.
+
+\bibitem[Blackwell(1953)]{Blackwell}
+Blackwell, D. (1953).
+\newblock Equivalent comparisons of experiments.
+\newblock \emph{Annals of Mathematical Statistics}, 24, 265--272.
+
+\bibitem[Chatterjee et~al.(2011)Chatterjee, Cinquemani and Lygeros]{CCL}
+Chatterjee, D., Cinquemani, E. and Lygeros, J. (2011).
+\newblock Maximizing the probability of attaining a target prior to extinction.
+\newblock \emph{Nonlinear Analysis: Hybrid Systems}, 5, 367--381.
+
+\bibitem[Donaldson-Matasci et~al.(2010)Donaldson-Matasci, Bergstrom and Lachmann]{DMB}
+Donaldson-Matasci, M.~C., Bergstrom, C.~T. and Lachmann, M. (2010).
+\newblock The fitness value of information.
+\newblock \emph{Oikos}, 119, 219--230.
+
+\bibitem[van Doorn and Zeifman(2005)]{vDZ}
+van Doorn, E.~A. and Zeifman, A.~I. (2005).
+\newblock Extinction probability in a birth--death process with killing.
+\newblock \emph{Journal of Applied Probability}, 42, 185--198.
+
+\bibitem[El~Gamal et~al.(2010)El~Gamal, Tadrous and Eryilmaz]{ETE}
+El~Gamal, H., Tadrous, J. and Eryilmaz, A. (2010).
+\newblock Proactive resource allocation: turning predictable behavior into spectral gain.
+\newblock In \emph{48th Annual Allerton Conference on Communication, Control, and Computing}, 427--434.
+
+\bibitem[Enriquez et~al.(2009)Enriquez, Sabot and Zindy]{ESZ}
+Enriquez, N., Sabot, C. and Zindy, O. (2009).
+\newblock Limit laws for transient random walks in random environment on $\mathbb Z$.
+\newblock \emph{Annales de l'Institut Fourier}, 59, 2469--2508.
+
+\bibitem[Gantert et~al.(2009)Gantert, Popov and Vachkovskaia]{GPV}
+Gantert, N., Popov, S. and Vachkovskaia, M. (2009).
+\newblock Survival time of random walk in random environment among soft obstacles.
+\newblock \emph{Electronic Journal of Probability}, 14, 569--593.
+
+\bibitem[Goldstein(2010)]{Goldstein}
+Goldstein, L. (2010).
+\newblock Bounds on the constant in the mean central limit theorem.
+\newblock \emph{Annals of Probability}, 38, 1672--1689.
+
+\bibitem[Junk(2014)]{Junk}
+Junk, S. (2014).
+\newblock On the survival probability of a random walk in random environment with killing.
+\newblock \emph{ALEA: Latin American Journal of Probability and Mathematical Statistics}, 11, 823--844.
+
+\bibitem[Kirk(2026)]{Kirk}
+Kirk, N.~H. (2026).
+\newblock Irreversible failure reverses the value of information.
+\newblock Preprint, arXiv:2601.12046.
+
+\bibitem[K\"orner and Marton(1977)]{KM}
+K\"orner, J. and Marton, K. (1977).
+\newblock Comparison of two noisy channels.
+\newblock In Csisz\'ar, I. and Elias, P. (eds.), \emph{Topics in Information Theory}, 411--423. North-Holland, Amsterdam.
+
+\bibitem[Makur and Polyanskiy(2018)]{MP}
+Makur, A. and Polyanskiy, Y. (2018).
+\newblock Comparison of channels: criteria for domination by a symmetric channel.
+\newblock \emph{IEEE Transactions on Information Theory}, 64, 5704--5725.
+
+\bibitem[Mu et~al.(2021)Mu, Pomatto, Strack and Tamuz]{Mu}
+Mu, X., Pomatto, L., Strack, P. and Tamuz, O. (2021).
+\newblock From Blackwell dominance in large samples to R\'enyi divergences and back again.
+\newblock \emph{Econometrica}, 89, 475--506.
+
+\bibitem[Pemantle and Volkov(1998)]{PV}
+Pemantle, R. and Volkov, S. (1998).
+\newblock Markov chains in a field of traps.
+\newblock \emph{Journal of Theoretical Probability}, 11, 561--569.
+
+\bibitem[Spencer et~al.(2014)Spencer, Sudan and Xu]{SSX}
+Spencer, J., Sudan, M. and Xu, K. (2014).
+\newblock Queuing with future information.
+\newblock \emph{Annals of Applied Probability}, 24, 2091--2142.
+
+\bibitem[Thornes and Stephenson(2001)]{TS}
+Thornes, J.~E. and Stephenson, D.~B. (2001).
+\newblock How to judge the quality and value of weather forecast products.
+\newblock \emph{Meteorological Applications}, 8, 307--314.
+
+\bibitem[Xu(2015)]{Xu}
+Xu, K. (2015).
+\newblock Necessity of future information in admission control.
+\newblock \emph{Operations Research}, 63, 1213--1226.
+
+\end{thebibliography}
+
+\end{document}
